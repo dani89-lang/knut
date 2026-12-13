@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knuts Wichtelpost</title>
+<meta name="claude:search" content="Wichtel-Adventsseite: Ein animierter Wichtel liest jeden Tag vom 13. bis 23. Dezember einen Brief vor, mit Türchen-Leiste und Lachfunken-Glas. Dazu ein Eltern-Cockpit mit Streich-Anleitungen, Einkaufsliste, Häkchen und QR-Codes. Nachtblau mit roter Wichtelmütze, wie ein Adventskalender mit Video-Botschaft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#13254a;--bg2:#1c3363;--card:#21396b;--ink:#f6f2ea;--mut:#b9c6e0;--red:#e0413a;--gold:#ffcb45;--grn:#2f8a5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+#snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+main{position:relative;z-index:1}
+/* Kind */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;min-height:62vh}
+@media(max-width:700px){.stage{grid-template-columns:1fr;text-align:center;min-height:0}}
+#knut{width:100%;max-width:400px;margin:0 auto;display:block}
+.date{display:inline-block;background:var(--red);border-radius:99px;padding:4px 14px;font-weight:700}
+.stage h1{font-size:clamp(34px,6vw,52px);margin:12px 0 18px}
+#play{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#3a2300;border:0;border-radius:99px;padding:16px 30px 16px 20px;font:800 26px "Baloo 2",sans-serif;box-shadow:0 6px 0 #c48d00}
+#play:active{transform:translateY(4px);box-shadow:0 2px 0 #c48d00}
+#play svg{width:44px;height:44px}
+.hint{color:var(--mut);font-size:14px;margin-top:10px}
+.letter{background:#fbf6ea;color:#2b2015;border-radius:18px;padding:22px 24px;margin:26px 0;box-shadow:0 10px 30px #0006}
+.letter p{margin:0 0 12px}
+.letter .task{background:#ffe9a8;border-radius:12px;padding:10px 14px;font-weight:700}
+.letter .sig{font-family:"Baloo 2";font-size:22px;color:var(--red);margin:10px 0 0}
+.letter p.cur{background:#ffe9a8}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--bg2);border-radius:18px;padding:18px}
+@media(max-width:600px){.row{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.doors{display:flex;flex-wrap:wrap;gap:8px}
+.door{width:54px;height:64px;border-radius:26px 26px 6px 6px;border:0;background:#7a4a2a;color:#fff;font:800 22px "Baloo 2";position:relative}
+.door.today{background:var(--red);box-shadow:0 0 0 3px var(--gold)}
+.door.lock{background:#2b3f69;color:#6f84ad}
+.door.on{outline:3px solid #fff}
+.jar{width:110px}
+.foot{text-align:center;margin:30px 0 10px;font-size:14px}
+.lockmsg{font-size:22px;color:var(--mut)}
+/* Knut Animation */
+#k-body{animation:bob 2.4s ease-in-out infinite;transform-origin:100px 230px}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#mouth{transform-box:fill-box;transform-origin:center top;transition:transform .08s}
+.talk #mouth{animation:talk .22s infinite alternate}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1.25)}}
+.talk #hat{animation:wig .5s infinite alternate;transform-origin:100px 95px}
+@keyframes wig{to{transform:rotate(4deg)}}
+#arm{transform-origin:150px 175px}
+.talk #beard{animation:bb .22s infinite alternate;transform-origin:100px 140px}@keyframes bb{to{transform:scaleY(1.04)}}
+@keyframes wave{to{transform:rotate(-25deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Eltern */
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:8px 0 20px}
+.top h1{font-size:clamp(32px,5vw,46px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;border:0;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
+.card .btn{background:var(--bg)}
+.btn.gold{background:var(--gold);color:#3a2300}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;padding:18px}
+.card h2{font-size:26px;margin-bottom:8px}
+.card h3{font-size:20px;margin:12px 0 4px}
+.kicker{color:var(--gold);font-weight:700;font-size:15px}
+.card ul,.card ol{margin:4px 0;padding-left:22px}
+.card li{margin:3px 0}
+details.day{background:var(--card);border-radius:14px;margin:10px 0}
+details.day summary{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none;min-height:56px}
+details.day summary::-webkit-details-marker{display:none}
+.dn{font:800 26px "Baloo 2";color:var(--gold)}
+.dn small{display:block;font:400 13px Nunito;color:var(--mut)}
+details.day .inner{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+details.day.done .dn{color:var(--grn)}
+details.day.done summary b{text-decoration:line-through;opacity:.7}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px}
+.chk input{width:24px;height:24px;accent-color:var(--gold)}
+.shop{columns:2 220px}
+.shop label{display:flex;gap:8px;align-items:center;break-inside:avoid;min-height:36px}
+.shop input{flex:none;width:20px;height:20px;accent-color:var(--gold)}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.qr{background:#fff;color:#222;border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:14px}
+.qr div{display:flex;justify-content:center}
+.qr img,.qr canvas{width:100%!important;height:auto!important;max-width:150px}
+.qr.big{max-width:240px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:#ffcb4533;color:var(--gold);margin-left:4px}.tag.hot{background:var(--red);color:#fff}
+.note{color:var(--mut);font-size:14px}
+.muted{color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<main id="app" class="wrap"><p>Knut packt gerade seinen Koffer aus …</p></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const T=[{"d": 14, "wd": "Montag", "t": "Knut ist wieder da!", "brief": ["Hallo Leo! Rate mal, wer wieder da ist? Ich bin's, Knut, dein Wichtel! Erinnerst du dich? Letztes Jahr habe ich schon bei dir gewohnt.", "Mein Freund Bommel hat mir deinen Brief gebracht. Aber Bommel hat ihn mit der Schneckenpost geschickt. Die Schnecke heißt Gisela. Und Gisela ist sooo langsam! Darum komme ich ein bisschen zu spät. Und dann habe ich mich beim Kofferpacken in eine warme Socke gelegt und bin eingeschlafen. Hups!", "Jetzt bin ich aber da. Und ich habe eine geheime Aufgabe vom Weihnachtsmann: Ich sammle Lachfunken. Jedes Mal, wenn du lachst, fliegt ein Funke in mein Glas. Mit Lachfunken fliegt der Schlitten vom Weihnachtsmann nämlich am allerbesten! Nur blöd: Mein Glas habe ich in der Socke vergessen. Ich bastle mir heute Nacht ein neues.", "Hast du meine Fußspuren vor meiner Tür gesehen? Ich hatte noch Mehl an den Stiefeln. Und weil meine Füße vom Socken-Schlaf so kalt waren, habe ich mir gleich ein kleines Lagerfeuer gemacht. Von meiner Leiter aus kann ich dich jetzt immer sehen. Ach ja: Bommel hat dir auch ein kleines Geschenk geschickt. Leider wieder mit Gisela. Mal sehen, wann sie ankommt."], "aufgabe": "Mal mir ein Bild von dir, damit ich sehe, wie groß du geworden bist.", "gruss": "Dein Knut", "streich": "Kein Streich: Knut zieht ein (Fußspuren, Lagerfeuer, Leiter)", "schritte": ["Erledigt: Tür, Bäume, Wiese, Leiter, Lagerfeuer, Fußspuren.", "Kein Glas heute, das kommt am 15."], "material": ["Wichteltür (steht)"], "zeit": "15 Min.", "tipp": "Malt Leo ein Bild: abends neben die Wichteltür legen und am 15. verschwinden lassen.", "figur": "Oben auf der Leiter, Blick zu Leos Platz (wie jetzt)."}, {"d": 15, "wd": "Dienstag", "t": "Pauls Geburtstags-Party", "brief": ["Guten Morgen, Leo! Heute ist ein ganz besonderer Tag: Dein Bruder Paul hat Geburtstag! Das wussten sogar deine Kuscheltiere. Die haben mich heute Nacht geweckt und wollten unbedingt eine Geburtstagsparty machen.", "Wir haben getanzt, Verstecken gespielt und Geburtstagslieder geübt. Jetzt sitzen alle am Frühstückstisch und warten auf Paul. Der Teddy wollte unbedingt ganz vorne sitzen.", "Und schau mal neben mein Haus: Ich habe endlich mein Lachfunken-Glas fertig gebastelt! Den allerersten Lachfunken schenke ich Paul zum Geburtstag. Wenn ihr heute alle zusammen lacht, fliegt der Schlitten vom Weihnachtsmann schon ein kleines Stückchen.", "Hast du mir ein Bild gemalt? Dann hänge ich es neben mein Bett."], "aufgabe": "Sing mit allen zusammen ein Geburtstagslied für Paul. Ganz laut, damit ich es hören kann!", "gruss": "Alles Gute zum Geburtstag, Paul! Dein Party-Knut", "streich": "Kuscheltier-Geburtstagsparty für Paul + Lachfunken-Glas taucht auf", "schritte": ["4–6 Kuscheltiere um den Frühstückstisch / Pauls Platz setzen (passend zu eurem Geburtstagstisch).", "Vor jedes ein Schälchen mit Cornflakes, evtl. kleine Papierhütchen.", "Glas mit Etikett „Lachfunken“ neben das Wichtelhaus, 1. Stern hinein.", "Bild von Leo (falls gemalt) wegnehmen."], "material": ["Kuscheltiere", "Kleine Schälchen", "Cornflakes", "Leeres Glas + Etikett", "9 Sterne oder Glitzersteine"], "zeit": "10 Min.", "tipp": "Der Brief ist an Leo, aber Paul darf natürlich mithören.", "figur": "Mitten zwischen den Kuscheltieren am Geburtstagstisch."}, {"d": 16, "wd": "Mittwoch", "t": "Die grüne Zaubermilch", "brief": ["Hallo Leo! Heute wollte ich dir etwas ganz Besonderes machen: Wichtel-Zaubermilch! Die trinken wir am Nordpol, damit wir stark werden wie ein Rentier.", "Ich habe sie in meinem Kessel am Lagerfeuer gekocht. Mit ein bisschen Tannennadel-Pulver und ein bisschen Schneeflockenstaub … und plötzlich war die Milch ganz grün! Ups. Das war wohl zu viel Zauber.", "Keine Angst, sie schmeckt ganz normal. Probier mal! Wenn du danach ganz stark bist, kannst du ja Papa hochheben. Oder wenigstens seinen Schuh.", "Gisela, die Schnecke, hat mir eine Nachricht geschickt: Sie hat es schon bis zur nächsten Straße geschafft!"], "aufgabe": "Zeig mir deine stärksten Muskeln! Ich gucke heimlich zu.", "gruss": "Dein Zauber-Knut", "streich": "Die Milch ist grün", "schritte": ["Abends 3–4 Tropfen grüne Lebensmittelfarbe in den Milchkarton, gut schütteln.", "Alternativ morgens in die Milchkanne.", "2. Stern ins Glas."], "material": ["Grüne Lebensmittelfarbe (oder blau + gelb)"], "zeit": "2 Min.", "tipp": "Auch Müslimilch oder Kakao gehen.", "figur": "Neben der Milch; im Kessel vom Lagerfeuer ein paar Tropfen grüne Milch."}, {"d": 17, "wd": "Donnerstag", "t": "Der Klopapier-Schneemann", "brief": ["Hallo Leo! Ich habe aus dem Fenster geguckt und gedacht: Wo ist denn der Schnee? Ohne Schnee kann ich doch keinen Schneemann bauen!", "Dann hatte ich eine geniale Idee. Im Badezimmer gibt es ganz viel weißes Zeug: Klopapier! Ich habe die ganze Nacht gestapelt und gewickelt. Schau mal ins Bad! Mein Schneemann heißt Herr Rolle. Er ist sehr nett. Aber bitte nicht draufsetzen. Hihi!", "Nur ein Problem: Jetzt haben Mama und Papa kein Klopapier mehr. Aber Herr Rolle gibt bestimmt ein Stück ab."], "aufgabe": "Such für Herrn Rolle einen warmen Schal. Ihm ist so kalt.", "gruss": "Dein Knut", "streich": "Schneemann aus Klopapier im Bad", "schritte": ["3 Klorollen stapeln (Doppel-Klebeband dazwischen).", "Augen, Mund und Knöpfe aus schwarzem Papier aufkleben, Nase aus orangem Papier.", "Pfeifenreiniger als Arme, Socke oder Wichtelmütze oben drauf.", "3. Stern ins Glas."], "material": ["3 Rollen Klopapier", "Schwarzes + oranges Papier", "Pfeifenreiniger", "Klebeband"], "zeit": "10 Min.", "tipp": "", "figur": "Oben auf Herrn Rolle im Bad."}, {"d": 18, "wd": "Freitag", "t": "Eiszeit!", "brief": ["Hallo Leo! Oh je, oh je. Gestern Abend habe ich deine Spielfiguren besucht. Die haben so viel gespielt, dass ihnen ganz warm war. Knut, uns ist so heiß, haben sie gestöhnt.", "Da wollte ich ihnen helfen und habe sie abgekühlt. Im Gefrierfach. Ich habe nur ganz kurz die Augen zugemacht … und als ich aufgewacht bin, waren sie eingefroren! Jetzt stecken sie im Eis fest wie Pinguine.", "Kannst du sie retten? Mit warmem Wasser und einem Löffel schaffst du das bestimmt. Du bist der Eis-Retter! In meinem Glas sind übrigens schon vier Lachfunken."], "aufgabe": "Befrei alle Figuren aus dem Eis!", "gruss": "Dein Knut, der heute einen sehr dicken Pulli anhat", "streich": "Spielfiguren im Eis eingefroren", "schritte": ["WICHTIG: schon am 17. bis ca. 18 Uhr einfrieren (mind. 8 Std.).", "2–3 Figuren (Playmobil/Lego/Tiere) in Becher oder Muffinform mit Wasser.", "Morgens Eisblöcke in eine Schüssel ins Waschbecken, Löffel + Becher warmes Wasser daneben.", "4. Stern ins Glas."], "material": ["Kunststoff-Figuren", "Becher / Muffinform", "Schüssel, Löffel"], "zeit": "5 Min. + Gefrierzeit", "tipp": "Keine Figuren mit Elektronik oder Aufklebern.", "figur": "Eingewickelt in eine Socke oder ein Tuch neben den Eisblöcken."}, {"d": 19, "wd": "Samstag", "t": "Die Bart-Bande", "brief": ["Hallo Leo! Weißt du, was mir aufgefallen ist? Auf euren Fotos hat niemand einen Bart! Am Nordpol hat fast jeder einen Bart. Der Weihnachtsmann, die Wichtel-Opas, und sogar die Rentiere haben ein bisschen Kinnhaar.", "Darum habe ich heute Nacht allen auf euren Fotos einen Bart verpasst. Mama hat jetzt einen Schnurrbart, Papa einen Zwirbelbart, und du … schau selbst!", "Findest du alle Bärte? Keine Sorge, die gehen ganz leicht wieder ab.", "Und weißt du was? Gisela ist schon in eurer Straße! Ganz bald ist sie da."], "aufgabe": "Lass dir von Mama oder Papa auch einen Bart malen und macht ein Bart-Foto.", "gruss": "Dein Knut mit dem schönsten Bart der Welt", "streich": "Bärte auf allen Familienfotos", "schritte": ["Aus schwarzem Tonpapier 5–8 Bärte und Schnurrbärte ausschneiden.", "Mit Kreppband auf das Glas der Bilderrahmen kleben (oder Whiteboard-Marker aufs Glas).", "5. Stern ins Glas."], "material": ["Schwarzes Tonpapier", "Schere", "Kreppband"], "zeit": "20 Min.", "tipp": "Bärte am Vorabend ausschneiden, wenn Leo schläft.", "figur": "Schwarzer Papier-Schnurrbart über seinem weißen Bart."}, {"d": 20, "wd": "Sonntag", "t": "Die große Schneeballschlacht", "brief": ["Hallo Leo! Heute ist Sonntag. Und am Sonntag machen wir Wichtel am Nordpol immer eine riesige Schneeballschlacht!", "Weil hier kein Schnee liegt, habe ich weiche Schneebälle gemacht. Aus Watte! Ich habe mir sogar eine Schneeburg gebaut. Siehst du mich? Ich verstecke mich dahinter.", "Ich fordere dich heraus: Leo und Knut gegen Mama und Papa! Wer zuerst getroffen wird, muss ein Weihnachtslied singen. Und wenn ihr dabei richtig viel lacht, bekomme ich ganz viele Lachfunken!"], "aufgabe": "Gewinn die Schneeballschlacht!", "gruss": "Dein Knut, Kapitän der Schneeball-Armee", "streich": "Watte-Schneebälle und Schneeburg vor der Wichteltür", "schritte": ["Eine Packung Wattebällchen im Wohnzimmer verteilen.", "Vor der Wichteltür eine kleine Burg aus Wattebällchen (oder Bauklötzen + Watte).", "Optional: mit Schneespray Schneeflocken oder „Leo vs. Knut“ ans Fenster sprühen.", "Tagsüber echte Watte-Schneeballschlacht spielen.", "6. Stern ins Glas."], "material": ["Wattebällchen (1 Packung)", "Schneespray"], "zeit": "10 Min.", "tipp": "Perfekt für den Sonntag: Eltern verlieren lassen.", "figur": "Hinter der Watte-Burg vor seiner Tür, Wattebällchen auf der Leiter."}, {"d": 21, "wd": "Montag", "t": "Knuts Seilbahn", "brief": ["Hallo Leo! Gestern war die Schneeballschlacht so lustig, ich habe vor Lachen fast meine Mütze verloren.", "Heute war ich ganz schön erfinderisch: Ich habe mir eine Seilbahn gebaut! Quer durchs Zimmer, mit einem Becher als Gondel. Wiiiiiieee! Am Nordpol nennen wir das den Wichtel-Express.", "In der Gondel habe ich dir etwas mitgebracht. Schau mal rein!", "Und Gisela ist schon fast an eurer Haustür. Sie winkt. Ganz, ganz langsam."], "aufgabe": "Schick etwas mit meiner Seilbahn zurück. Vielleicht ein kleines Kuscheltier, das mitfahren will?", "gruss": "Dein Knut", "streich": "Seilbahn durchs Zimmer mit Überraschung in der Gondel", "schritte": ["Wollfaden schräg von Regal zu Stuhl spannen (oben → unten).", "Pappbecher mit 2 Löchern + Büroklammer-Haken als Gondel einhängen.", "Kleine Süßigkeit oder Mini-Überraschung hineinlegen.", "7. Stern ins Glas."], "material": ["Wolle oder Schnur", "Pappbecher", "Büroklammer", "Kleine Süßigkeit"], "zeit": "15 Min.", "tipp": "Faden in Kopfhöhe von Erwachsenen, nicht in Laufwegen.", "figur": "In der Becher-Gondel der Seilbahn."}, {"d": 22, "wd": "Dienstag", "t": "Rentier-Zauberfutter", "brief": ["Hallo Leo! Übermorgen ist Heiligabend! Die Rentiere vom Weihnachtsmann müssen ganz viel fliegen. Da wollte ich ihnen Plätzchen backen. Aber euer Backofen ist viel zu groß für einen kleinen Wichtel!", "Und als ich den Puderzucker holen wollte, ist er einfach weggeflogen. Pfffff! Jetzt ist alles weiß. Da habe ich gedacht: Wenn es schon wie Schnee aussieht, mache ich einen Schnee-Engel. Siehst du ihn?", "Aber ich weiß etwas, das Rentiere noch lieber mögen: Rentier-Zauberfutter! Ich habe dir mein geheimes Rezept dagelassen. Du brauchst nur Haferflocken und bunte Streusel. Gut umrühren und dabei dreimal Hoppla sagen!", "An Heiligabend streust du das Futter vor die Tür. Dann finden die Rentiere den Weg zu euch. Und eine Möhre legen wir auch dazu. Rentiere lieben Möhren!"], "aufgabe": "Misch mit Mama oder Papa das Rentier-Zauberfutter und füll es in ein Tütchen.", "gruss": "Dein Knut mit Puderzucker-Nase", "streich": "Puderzucker-Chaos mit Schnee-Engel + Rezept für Rentier-Zauberfutter (ohne Backen)", "schritte": ["Backblech auf die Arbeitsplatte, Puderzucker darauf streuen (leicht aufzuräumen).", "Mit zwei Fingern einen kleinen Engel hineinwischen, Mini-Fußspuren drumherum.", "Daneben: Schüssel, Löffel, Haferflocken, Streusel, Tütchen, Möhre und das Rezept (letzte PDF-Seite).", "Leo mischt tagsüber, an Heiligabend vor die Tür streuen.", "8. Stern ins Glas."], "material": ["Puderzucker", "Backblech", "Haferflocken", "Bunte Zuckerstreusel", "Tütchen oder Glas", "Möhre", "Rezeptzettel"], "zeit": "10 Min.", "tipp": "Kein Glitzer ins Futter, Vögel fressen es mit. Nur essbare Streusel nehmen.", "figur": "Im Puderzucker sitzend, Puderzucker auf der Mütze."}, {"d": 23, "wd": "Mittwoch", "t": "Tschüss, Leo!", "brief": ["Hallo Leo! Heute ist ein ganz besonderer Tag. Mein Lachfunken-Glas ist voll! Du hast so viel gelacht, dass der Schlitten vom Weihnachtsmann morgen fliegt wie eine Rakete. Danke, Leo!", "Und rate mal, wer heute Nacht endlich angekommen ist? Gisela, die Schnecke! Sie hat dir das Geschenk von Bommel gebracht. Bommel sagt Hallo und frohe Weihnachten!", "Heute Nacht muss ich zurück zum Nordpol und dem Weihnachtsmann beim Einpacken helfen. Gisela nehme ich mit. Auf dem Rentier geht es viel schneller als zu Fuß. Ich lasse dir mein Glöckchen da. Wenn du es läutest, denke ich an dich.", "Ich hatte so viel Spaß mit dir. Nächstes Jahr komme ich wieder. Vielleicht sogar pünktlich! Frohe Weihnachten, lieber Leo!"], "aufgabe": "Läute heute Abend das Glöckchen, damit ich den Weg nach Hause finde.", "gruss": "Dein Freund Knut", "streich": "Gisela ist da – mit Bommels Geschenk, Glöckchen und Glitzerspur", "schritte": ["9. Stern ins Glas, Glas mit Schleife.", "Schnecke (Spielzeug, gebastelt oder Schneckenhaus) neben die Wichteltür, kleines Geschenk „von Bommel“ dazu.", "Glöckchen an die Tür hängen.", "Glitzerspur von der Tür zum Fenster.", "Abends nach dem Schlafengehen: Tür mit Schild „Bin am Nordpol – bis nächstes Jahr!“ schließen."], "material": ["Kleine Schnecke (Spielzeug/Bastel)", "Kleines Geschenk", "Glöckchen", "Glitzer", "Schleife"], "zeit": "15 Min.", "tipp": "Geschenk und Schnecke rechtzeitig besorgen!", "figur": "Morgens mit Schnecke und Glas auf der Leiter. Abends nach dem Schlafengehen wegräumen."}];
+const BASE="https://dani89-lang.github.io/knut/";
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Heute (lokal). Außerhalb 13.–23.12.2026 wird geklemmt.
+const now=new Date();
+let today=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():(now<new Date(2026,11,14)?13:24);
+const first=14,last=23;
+const cur=()=>Math.min(Math.max(today,first),last);
+
+// Schnee
+{const s=document.getElementById('snow');let h='';for(let i=0;i<34;i++){h+=`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*12}s;transform:scale(${.4+Math.random()})"></i>`}s.innerHTML=h}
+
+const KNUT=`<svg id="knut" viewBox="0 0 200 250" role="img" aria-label="Wichtel Knut">
+<ellipse cx="100" cy="240" rx="62" ry="8" fill="#0005"/>
+<g id="k-body">
+ <ellipse cx="78" cy="232" rx="16" ry="8" fill="#5b3a1e"/><ellipse cx="122" cy="232" rx="16" ry="8" fill="#5b3a1e"/>
+ <g id="beard"><path d="M44 140 Q38 200 70 226 Q100 240 130 226 Q162 200 156 140Z" fill="#fff"/>
+ <path d="M52 170 q6 10 0 20 M148 170 q-6 10 0 20 M80 205 q4 8 0 14 M120 205 q-4 8 0 14" stroke="#e3e3e3" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <ellipse id="mouth" cx="100" cy="182" rx="10" ry="6" fill="#7a2d2d"/>
+ <ellipse cx="100" cy="158" rx="17" ry="15" fill="#efb08f"/><ellipse cx="94" cy="153" rx="5" ry="4" fill="#fff" opacity=".5"/>
+ <g id="hat"><path d="M46 146 Q40 60 92 28 Q120 10 138 30 Q156 52 150 146Z" fill="#e0413a"/>
+ <path d="M92 28 Q120 10 138 30 Q120 26 112 40Z" fill="#b82f29"/>
+ <path d="M40 146 Q100 128 160 146 Q162 160 150 162 Q100 148 50 162 Q38 160 40 146Z" fill="#fff"/></g>
+</g></svg>`;
+
+const JAR=n=>{let st='';for(let i=0;i<9;i++){const x=55+(i%3-1)*21,y=124-Math.floor(i/3)*28;st+=`<path transform="translate(${x} ${y}) scale(1.25)" d="M0-8 2.4-2.5 8.5-2.5 3.6 1.2 5.3 7.2 0 3.7-5.3 7.2-3.6 1.2-8.5-2.5-2.4-2.5Z" fill="${i<n?'#ffcb45':'#ffffff22'}"/>`}
+return `<svg class="jar" viewBox="0 0 110 150" role="img" aria-label="${n} von 9 Lachfunken"><rect x="30" y="8" width="50" height="12" rx="4" fill="#c48d00"/><path d="M26 22h58q8 0 8 10v100q0 12-12 12H30q-12 0-12-12V32q0-10 8-10Z" fill="#ffffff18" stroke="#cfe0ff" stroke-width="3"/>${st}</svg>`};
+
+// Vorlesen
+let speaking=false;
+function voice(){const v=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));return v.find(v=>/google|anna|petra|helena|katja/i.test(v.name))||v[0]||null}
+function stop(){speaking=false;if(au){au.pause();au=null}try{speechSynthesis.cancel()}catch(e){}document.getElementById('knut')?.classList.remove('talk');document.querySelectorAll('.letter p').forEach(p=>p.classList.remove('cur'));setBtn()}
+function setBtn(){const b=document.getElementById('play');if(b)b.innerHTML=speaking?`<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>Stopp`:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e0413a"/><path d="M9.5 7.5v9l7-4.5Z" fill="#fff"/></svg>Knut hören`}
+let au=null;
+function read(day){
+ if(speaking){stop();return}
+ const k=document.getElementById('knut');
+ au=new Audio('audio/tag-'+day.d+'.mp3');
+ au.onplay=()=>{speaking=true;setBtn();k.classList.add('talk')};
+ au.onended=()=>stop();
+ au.play().catch(()=>tts(day));
+}
+function tts(day){
+ if(!('speechSynthesis' in window)){document.querySelector('.hint').textContent='Dieses Gerät kann leider nicht vorlesen.';return}
+ const parts=[...day.brief,'Deine Aufgabe heute: '+day.aufgabe,day.gruss];
+ const ps=[...document.querySelectorAll('.letter p')];
+ // satzweise sprechen (Chrome bricht lange Texte sonst ab)
+ const q=[];parts.forEach((p,i)=>p.split(/(?<=[.!?…])\s+/).forEach(s=>s.trim()&&q.push([s,i])));
+ speechSynthesis.cancel();speaking=true;setBtn();
+ const k=document.getElementById('knut');const v=voice();
+ q.forEach(([s,i],n)=>{const u=new SpeechSynthesisUtterance(s.replace(/Hihi|hihi/,'hi hi'));u.lang='de-DE';if(v)u.voice=v;u.pitch=1.55;u.rate=.9;
+  u.onstart=()=>{k.classList.add('talk');ps.forEach((p,j)=>p.classList.toggle('cur',j===i))};
+  u.onend=()=>{k.classList.remove('talk');if(n===q.length-1)stop()};
+  u.onerror=()=>{if(n===q.length-1)stop()};
+  speechSynthesis.speak(u)});
+}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+
+function kid(d,preview){
+ stop();
+ const day=T.find(x=>x.d===d)||T[0];
+ const locked=!preview&&d>today;
+ const doors=T.map(x=>{const lk=x.d>today;return `<button class="door ${x.d===today?'today':''} ${lk?'lock':''} ${x.d===d?'on':''}" data-d="${x.d}" ${lk?'aria-disabled="true"':''} aria-label="${x.d}. Dezember${lk?', noch zu':''}">${x.d}</button>`}).join('');
+ const lach=Math.max(0,Math.min(9,today-14));
+ app.innerHTML=`
+ <section class="stage">
+  <div>${KNUT}</div>
+  <div>
+   <span class="date">${esc(day.wd)}, ${day.d}. Dezember</span>
+   <h1>${locked?'Psst … noch geheim!':esc(day.t)}</h1>
+   ${locked?`<p class="lockmsg">Dieser Brief ist erst am ${day.d}. Dezember dran. Knut schläft noch.</p>`:`<button id="play"></button><p class="hint">Lauter machen und auf den Knopf drücken!</p>`}
+  </div>
+ </section>
+ ${locked?'':`<article class="letter">${day.brief.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="task">Deine Aufgabe heute: ${esc(day.aufgabe)}</p><p class="sig">${esc(day.gruss)}</p></article>`}
+ <section class="row">${JAR(lach)}<div><h2 style="font-size:28px">Knuts Lachfunken: ${lach} von 9</h2><p class="muted" style="margin:4px 0 12px">Ab dem 15. kommt jeden Tag ein Funke ins Glas. Am 23. ist es voll.</p><div class="doors">${doors}</div></div></section>
+ <p class="foot"><a href="#eltern">Für Eltern</a></p>`;
+ setBtn();
+ document.getElementById('play')?.addEventListener('click',()=>read(day));
+ app.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.d;if(n<=today)location.hash='tag-'+n;else{b.animate([{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'none'}],{duration:300})}}));
+ scrollTo(0,0);
+}
+
+// Eltern-Cockpit
+const SHOP=[
+[15,'Leeres Glas + Etikett „Lachfunken“',0],[15,'9 Sterne oder Glitzersteine',1],[15,'Kleine Schälchen + Cornflakes',0],[15,'Papierhütchen für Kuscheltiere (optional)',0],
+[16,'Grüne Lebensmittelfarbe (oder blau + gelb)',1],
+[17,'3 Rollen Klopapier',0],[17,'Schwarzes + oranges Tonpapier',1],[17,'Pfeifenreiniger',1],[17,'Doppelseitiges Klebeband',1],[17,'Becher oder Muffinform zum Einfrieren (abends!)',0],[17,'2–3 Plastikfiguren ohne Elektronik',0],
+[19,'Kreppband',1],[19,'Schere',0],
+[20,'Wattebällchen (1 Packung)',1],[20,'Schneespray (für Fenster/Spiegel)',1],
+[21,'Wolle oder Schnur',0],[21,'Pappbecher',1],[21,'Büroklammer',0],[21,'Kleine Süßigkeit / Mini-Überraschung',1],
+[22,'Puderzucker',1],[22,'Haferflocken',0],[22,'Bunte Zuckerstreusel',1],[22,'Tütchen oder kleines Glas',0],[22,'Möhre',0],[22,'Rezeptzettel (letzte Seite im PDF)',0],
+[23,'Kleine Schnecke (Spielzeug, Schneckenhaus oder gebastelt)',1],[23,'Kleines Geschenk „von Bommel“',1],[23,'Glöckchen',1],[23,'Glitzer',1],[23,'Schleife fürs Glas',0],[23,'Schild „Bin am Nordpol – bis nächstes Jahr!“',0]];
+let shopOpen=false;
+const LS='knut-done-v1',LS2='knut-shop-v2';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function qr(el,text,size){try{new QRCode(el,{text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR nicht geladen'}}
+function parents(){
+ stop();
+ const done=load(LS),shop=load(LS2);
+ const t=T.find(x=>x.d===cur()),n=T.find(x=>x.d===cur()+1);
+ const list=(a,tag='ul')=>`<${tag}>${a.map(s=>`<li>${esc(s)}</li>`).join('')}</${tag}>`;
+ app.innerHTML=`
+ <div class="top"><h1>Eltern-Cockpit</h1><a class="btn gold" href="#">Zur Kinderansicht</a></div>
+ <div class="grid2">
+  <div class="card"><span class="kicker">Heute morgen · ${t.d}. Dezember</span><h2>${esc(t.t)}</h2><p><b>Streich:</b> ${esc(t.streich)}</p><p><b>Leos Aufgabe:</b> ${esc(t.aufgabe)}</p><a class="btn" href="#vorschau-${t.d}">Brief ansehen</a></div>
+  ${n?`<div class="card" style="background:#5a1f1c"><span class="kicker">Heute Abend vorbereiten · für den ${n.d}.</span><h2>${esc(n.t)}</h2>${list(n.schritte,'ol')}<p><b>Knut-Figur:</b> ${esc(n.figur||'')}</p><p class="note">Material: ${esc(n.material.join(', '))} · ${esc(n.zeit)}</p></div>`:`<div class="card"><h2>Geschafft!</h2><p>Nach dem Schlafengehen am 23.: Tür schließen, Schild „Bin am Nordpol“.</p></div>`}
+ </div>
+ <div class="card" style="margin-top:16px" id="shop"></div>
+ <h2 style="font-size:30px;margin:28px 0 6px">Alle 10 Tage</h2>
+ <p class="muted" style="margin:0 0 8px">Häkchen setzen, wenn der Streich steht. Wird nur auf diesem Gerät gespeichert.</p>
+ ${T.map(x=>`<details class="day ${done[x.d]?'done':''}" ${x.d===cur()+1||x.d===cur()&&!done[x.d]?'open':''}>
+  <summary><span class="dn">${x.d}.<small>${esc(x.wd)}</small></span><b>${esc(x.t)}</b><span class="muted">${esc(x.zeit)}</span></summary>
+  <div class="inner">
+   <div><h3>Streich</h3><p style="margin:0">${esc(x.streich)}</p><h3>So geht's</h3>${list(x.schritte,'ol')}${x.tipp?`<p class="note">Tipp: ${esc(x.tipp)}</p>`:''}</div>
+   <div><h3>Material</h3>${list(x.material)}<h3>Knut-Figur</h3><p style="margin:0">${esc(x.figur||'')}</p><h3>Leos Aufgabe</h3><p style="margin:0">${esc(x.aufgabe)}</p>
+   <label class="chk"><input type="checkbox" data-d="${x.d}" ${done[x.d]?'checked':''}> Streich aufgebaut</label>
+   <a class="btn" href="#vorschau-${x.d}">Brief anhören</a></div>
+  </div></details>`).join('')}
+ <div class="grid2" style="margin-top:24px">
+  <div class="card"><h2>Die Geschichte</h2><p>Knut war letztes Jahr schon da. Bommel (der Wichtel von Leos Freund) hat Leos Brief per <b>Schneckenpost</b> geschickt: Schnecke <b>Gisela</b> ist so langsam, dass Knut zu spät kommt. Running Gag: Gisela kriecht jeden Tag näher und bringt am 23. Bommels Geschenk.</p><p>Knuts Mission: <b>Lachfunken</b> sammeln, damit der Schlitten fliegt. Ab dem 15. kommt jeden Tag ein Stern ins echte Glas, am 23. ist es voll.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>QR-Codes</h2>
+  <p>Der <b>Haupt-Code</b> öffnet immer automatisch den Brief von heute. Einmal ausdrucken und an die Wichteltür kleben, fertig. Die Tages-Codes sind für einzelne Briefe.</p>
+  <div class="qrs"><div class="qr big"><div id="qr0"></div>Knut heute</div></div>
+  <h3>Tages-Codes</h3><div class="qrs">${T.map(x=>`<div class="qr"><div id="qr${x.d}"></div>${x.d}. Dez.</div>`).join('')}</div>
+  <p class="note">Wichtig: Der Link funktioniert nur auf einem Handy, das in Claude angemeldet ist, oder wenn ihr die Seite über „Teilen“ öffentlich macht. Vorlesen nutzt die deutsche Stimme des Handys: vorher einmal testen und laut stellen.</p>
+ </div>`;
+ qr(document.getElementById('qr0'),BASE,200);
+ T.forEach(x=>qr(document.getElementById('qr'+x.d),BASE+'#tag-'+x.d,150));
+ app.querySelectorAll('[data-d]').forEach(c=>c.addEventListener('change',()=>{const d=load(LS);d[c.dataset.d]=c.checked;save(LS,d);c.closest('details').classList.toggle('done',c.checked)}));
+ drawShop();
+ scrollTo(0,0);
+}
+
+function drawShop(){
+ const el=document.getElementById('shop');if(!el)return;
+ const st=load(LS2),open=SHOP.filter(x=>!st[x[1]]),buy=open.filter(x=>x[2]).length;
+ const days=[...new Set(SHOP.map(x=>x[0]))];
+ el.innerHTML=`<div class="top" style="margin:0 0 8px"><h2>Utensilien-Liste</h2><button class="btn" id="shf">${shopOpen?'Alle zeigen':'Nur offene zeigen'}</button></div>
+ <p style="margin:0 0 10px"><b style="color:var(--gold)">${open.length} von ${SHOP.length} offen</b> · davon ${buy} zum Kaufen <span class="tag">kaufen</span>. Abhaken = haben wir. Speichert nur auf diesem Gerät.</p>
+ ${days.map(d=>{const it=SHOP.filter(x=>x[0]===d&&(!shopOpen||!st[x[1]]));if(!it.length)return'';
+  return `<h3>Für den ${d}. Dezember${d<=cur()+1?' <span class="tag hot">bald</span>':''}</h3><div class="shop">${it.map(x=>`<label><input type="checkbox" data-s="${esc(x[1])}" ${st[x[1]]?'checked':''}> <span${st[x[1]]?' class="muted" style="text-decoration:line-through"':''}>${esc(x[1])}</span>${x[2]?' <span class="tag">kaufen</span>':''}</label>`).join('')}</div>`}).join('')}`;
+ el.querySelector('#shf').onclick=()=>{shopOpen=!shopOpen;drawShop()};
+ el.querySelectorAll('[data-s]').forEach(c=>c.addEventListener('change',()=>{const v=load(LS2);v[c.dataset.s]=c.checked;save(LS2,v);drawShop()}));
+}
+function route(){
+ const h=location.hash.slice(1);let m;
+ if(h==='eltern')return parents();
+ if(m=h.match(/^tag-(\d+)$/))return kid(+m[1],false);
+ if(m=h.match(/^vorschau-(\d+)$/))return kid(+m[1],true);
+ kid(cur(),false);
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
