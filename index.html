@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Knuts Wichtelpost</title>
-<meta name="claude:search" content="Wichtel-Adventsseite: Ein animierter Wichtel liest jeden Tag vom 13. bis 23. Dezember einen Brief vor, mit Türchen-Leiste und Lachfunken-Glas. Dazu ein Eltern-Cockpit mit Streich-Anleitungen, Einkaufsliste, Häkchen und QR-Codes. Nachtblau mit roter Wichtelmütze, wie ein Adventskalender mit Video-Botschaft.">
+<meta name="claude:search" content="Wichtel-Adventsseite: Ein animierter Wichtel liest jeden Tag vom 13. bis 23. Dezember einen Brief vor, mit Türchen-Leiste und Lachfunken-Glas. Dazu ein Eltern-Cockpit mit Streich-Anleitungen, Einkaufsliste, Häkchen und QR-Codes. Nachtblau mit brauner Wichtelmütze, wie ein Adventskalender mit Video-Botschaft.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -123,10 +123,10 @@ const KNUT=`<svg id="knut" viewBox="0 0 200 250" role="img" aria-label="Wichtel 
  <g id="beard"><path d="M44 140 Q38 200 70 226 Q100 240 130 226 Q162 200 156 140Z" fill="#fff"/>
  <path d="M52 170 q6 10 0 20 M148 170 q-6 10 0 20 M80 205 q4 8 0 14 M120 205 q-4 8 0 14" stroke="#e3e3e3" stroke-width="4" fill="none" stroke-linecap="round"/></g>
  <ellipse id="mouth" cx="100" cy="182" rx="10" ry="6" fill="#7a2d2d"/>
- <ellipse cx="100" cy="158" rx="17" ry="15" fill="#efb08f"/><ellipse cx="94" cy="153" rx="5" ry="4" fill="#fff" opacity=".5"/>
- <g id="hat"><path d="M46 146 Q40 60 92 28 Q120 10 138 30 Q156 52 150 146Z" fill="#e0413a"/>
- <path d="M92 28 Q120 10 138 30 Q120 26 112 40Z" fill="#b82f29"/>
- <path d="M40 146 Q100 128 160 146 Q162 160 150 162 Q100 148 50 162 Q38 160 40 146Z" fill="#fff"/></g>
+ <ellipse cx="100" cy="158" rx="17" ry="15" fill="#e2c29a"/><ellipse cx="94" cy="153" rx="5" ry="4" fill="#fff" opacity=".5"/>
+ <defs><pattern id="curl" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#4a2a17"/><circle cx="3" cy="3" r="2.6" fill="#5c3720"/><circle cx="7.5" cy="7.5" r="2.6" fill="#3a2010"/></pattern></defs>
+ <g id="hat"><path d="M44 150 Q46 90 88 30 Q100 14 112 30 Q154 90 156 150 Q100 140 44 150Z" fill="url(#curl)"/>
+ <circle cx="100" cy="18" r="13" fill="#fff"/><circle cx="96" cy="14" r="4" fill="#f2f2f2"/></g>
 </g></svg>`;
 
 const JAR=n=>{let st='';for(let i=0;i<9;i++){const x=55+(i%3-1)*21,y=124-Math.floor(i/3)*28;st+=`<path transform="translate(${x} ${y}) scale(1.25)" d="M0-8 2.4-2.5 8.5-2.5 3.6 1.2 5.3 7.2 0 3.7-5.3 7.2-3.6 1.2-8.5-2.5-2.4-2.5Z" fill="${i<n?'#ffcb45':'#ffffff22'}"/>`}
